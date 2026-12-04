@@ -15,7 +15,8 @@ public:
         }
         while(l<=r){
             if(nums[l]+nums[r] <= target){
-                res = ((int)(res)%MOD + (int)(power[r-l])%MOD)%MOD;
+                int diff = r-l;
+                res = (res % MOD + power[diff]) % MOD;
                 l++;
             }else{
                 r--;
