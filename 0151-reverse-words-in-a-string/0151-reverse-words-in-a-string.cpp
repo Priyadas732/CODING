@@ -1,29 +1,30 @@
 class Solution {
 public:
     string reverseWords(string s) {
-        string res = "";
-        string temp = "";
-        // O(n)
-        for (int i = s.size() - 1; i >= 0; i--) {
-            if (s[i] != ' ') {
-                // Append in O(1) amortized time instead of prepending
-                temp.push_back(s[i]);
-            } else if (!temp.empty()) {
-                // Reverse the word back to normal order and append to res
-                reverse(temp.begin(), temp.end());
-                if (!res.empty()) res.push_back(' ');
-                res += temp;
-                temp.clear();
+        //1.reverse the whole string
+        reverse(s.begin(), s.end());
+
+        int i=0;
+        int r=0,l=0; //reverse krenge words
+
+        int n = s.length();
+
+        while(i < n){
+            while(i<n && s[i] != ' '){// i ko agr char dikha to r ko dega and i++ and r++
+                s[r++] = s[i++];
             }
-        }
 
-        // Handle the last remaining word (if s has no leading spaces)
-        if (!temp.empty()) {
-            reverse(temp.begin(), temp.end());
-            if (!res.empty()) res.push_back(' ');
-            res += temp;
-        }
+            if(l < r){ // 
+                reverse(s.begin()+l, s.begin()+r);
+                s[r] = ' ';
+                r++;
 
-        return res;
+                l = r;
+            }
+
+            i++;
+        }
+         s = s.substr(0, r-1);
+        return s;
     }
 };
